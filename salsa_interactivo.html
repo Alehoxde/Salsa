@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasos de Salsa Interactivos</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
+        h1 { color: #333; }
+        .big-square {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            border: 2px solid black;
+            margin: 20px auto;
+        }
+        .quadrant {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border: 1px solid black;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            background-color: #f0f0f0;
+        }
+        .quadrant:hover { background-color: #e0e0e0; }
+        .q1 { top: 0; left: 0; }
+        .q2 { top: 0; right: 0; }
+        .q3 { bottom: 0; left: 0; }
+        .q4 { bottom: 0; right: 0; }
+        .center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border: 2px solid red;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            background-color: #ffe0e0;
+        }
+        .center:hover { background-color: #ffc0c0; }
+        #display { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Pasos de Salsa Interactivos</h1>
+    <p>Haz clic en un cuadrante para ver el paso correspondiente.</p>
+    <div class="big-square">
+        <div class="quadrant q1" onclick="showStep(0)">1</div>
+        <div class="quadrant q2" onclick="showStep(1)">2</div>
+        <div class="quadrant q3" onclick="showStep(2)">3</div>
+        <div class="quadrant q4" onclick="showStep(3)">4</div>
+        <div class="center" onclick="showStep(4)">5</div>
+    </div>
+    <div id="display"></div>
+    <script>
+        const pasos = ["\n<h2>Paso 1: Punta - Talón</h2>\n<ol>\n<li>Pie derecho adelante apoyando la punta</li>\n<li>Bajar el talón del pie derecho</li>\n<li>Regresar pie derecho al centro</li>\n<li>Pausa</li>\n<li>Pie izquierdo adelante apoyando la punta</li>\n<li>Bajar el talón del pie izquierdo</li>\n<li>Regresar pie izquierdo al centro</li>\n<li>Pausa</li>\n</ol>\n", "\n<h2>Paso 2: La Correa</h2>\n<ol>\n<li>Pie derecho adelante arrastrando ligeramente</li>\n<li>Transferir peso al pie derecho</li>\n<li>Regresar al centro</li>\n<li>Pausa</li>\n<li>Pie izquierdo atrás arrastrando</li>\n<li>Transferir peso al pie izquierdo</li>\n<li>Regresar al centro</li>\n<li>Pausa</li>\n</ol>\n", "\n<h2>Paso 3: Patada</h2>\n<ol>\n<li>Pie derecho pequeña patada hacia adelante</li>\n<li>Regresar pie derecho al centro</li>\n<li>Mantener equilibrio</li>\n<li>Pausa</li>\n<li>Pie izquierdo pequeña patada hacia adelante</li>\n<li>Regresar pie izquierdo al centro</li>\n<li>Mantener equilibrio</li>\n<li>Pausa</li>\n</ol>\n", "\n<h2>Paso 4: Cruz (pasos básicos compactados)</h2>\n<ol>\n<li>Pie derecho cruza por delante del izquierdo</li>\n<li>Transferir peso</li>\n<li>Pie izquierdo se mueve ligeramente atrás</li>\n<li>Pausa</li>\n<li>Pie izquierdo cruza por delante del derecho</li>\n<li>Transferir peso</li>\n<li>Pie derecho se mueve ligeramente atrás</li>\n<li>Pausa</li>\n</ol>\n", "\n<h2>Paso 5: Estirar la mano y devolver con paso de salsa</h2>\n<ol>\n<li>Pie derecho adelante mientras estira la mano derecha</li>\n<li>Transferir peso al frente</li>\n<li>Regresar al centro</li>\n<li>Pausa</li>\n<li>Pie izquierdo atrás mientras recoge la mano</li>\n<li>Transferir peso atrás</li>\n<li>Regresar al centro</li>\n<li>Pausa</li>\n</ol>\n"];
+        function showStep(num) {
+            if (num >= 0 && num < pasos.length) {
+                document.getElementById('display').innerHTML = pasos[num];
+            }
+        }
+    </script>
+</body>
+</html>
